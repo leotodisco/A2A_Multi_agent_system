@@ -16,7 +16,8 @@ from remote_agent_connection import RemoteAgentConnections
 
 #addresses = ["http://127.0.0.1:10000"] # web search agent
 
-addresses = ["http://web_search_agent:10000"]
+addresses = ["http://127.0.0.1:8001/web_search_agent/"]
+
 class HostAgent:
     def __init__(self):
         self.cards = {}
@@ -96,7 +97,7 @@ class HostAgent:
 
     def create_agent(self):
         """Crea un agente LangChain per orchestrare altri agenti."""
-        model = init_chat_model(model="qwen2.5:0.5b", model_provider="ollama", host="http://ollama:11434", timeout=None)
+        model = init_chat_model(model="qwen3:4b", model_provider="ollama", timeout=None)
         react_agent = create_agent(
             model=model,
             system_prompt=(

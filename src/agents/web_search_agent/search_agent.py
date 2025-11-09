@@ -12,7 +12,7 @@ class AgentState(TypedDict):
     summary: str
 
 
-llm = OllamaLLM(model="qwen2.5:0.5b", base_url="http://ollama:11434")
+llm = OllamaLLM(model="qwen2.5:0.5b", base_url="http://127.0.0.1:11434")
 
 
 def perform_search(state: AgentState) -> AgentState:

@@ -1,8 +1,7 @@
 import logging
 import os
 import sys
-
-import click
+from fastapi import FastAPI
 import httpx
 import uvicorn
 
@@ -33,12 +32,14 @@ logger = logging.getLogger(__name__)
 class MissingAPIKeyError(Exception):
     """Exception for missing API key."""
 
+app = FastAPI()
+
 
 @click.command()
 @click.option('--host', 'host', default='0.0.0.0')
 @click.option('--port', 'port', default=10000)
 def main(host, port):
-    """Starts the Currency Agent server."""
+    """Starts the Agent server."""
     try:
         capabilities = AgentCapabilities(streaming=False, push_notifications=False)
         skill = AgentSkill(
@@ -59,9 +60,6 @@ def main(host, port):
             default_input_modes=["text"],
             default_output_modes=["text"],
         )
-
-        # --8<-- [start:DefaultRequestHandler]
-        httpx_client = httpx.AsyncClient()
         
         request_handler = DefaultRequestHandler(
             agent_executor=WebSearchAgentExecutor(),
@@ -73,7 +71,6 @@ def main(host, port):
         )
 
         uvicorn.run(server.build(), host=host, port=port)
-        # --8<-- [end:DefaultRequestHandler]
 
     except MissingAPIKeyError as e:
         logger.error(f'Error: {e}')
